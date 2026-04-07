@@ -1,0 +1,29 @@
+MODEL_NAME = "Qwen/Qwen2.5-3B-Instruct"
+DATASET_NAME = "thesantatitan/deepseek-svg-dataset"
+LORA_SAVE_PATH = "grpo_saved_lora"
+OUTPUT_DIR = "outputs"
+
+MAX_SEQ_LENGTH = 2048
+LORA_RANK = 32
+GPU_MEMORY_UTILIZATION = 0.5
+
+LEARNING_RATE = 2e-6
+ADAM_BETA1 = 0.9
+ADAM_BETA2 = 0.99
+WEIGHT_DECAY = 0.1
+WARMUP_RATIO = 0.1
+LR_SCHEDULER_TYPE = "cosine"
+OPTIM = "paged_adamw_8bit"
+PER_DEVICE_TRAIN_BATCH_SIZE = 1
+GRADIENT_ACCUMULATION_STEPS = 1
+NUM_GENERATIONS = 6
+MAX_PROMPT_LENGTH = 2048
+MAX_COMPLETION_LENGTH = 2048
+MAX_STEPS = 20
+SAVE_STEPS = 20
+MAX_GRAD_NORM = 0.1
+
+LORA_TARGET_MODULES = [
+    "q_proj", "k_proj", "v_proj", "o_proj",
+    "gate_proj", "up_proj", "down_proj",
+]
